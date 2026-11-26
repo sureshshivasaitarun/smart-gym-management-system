@@ -23,12 +23,14 @@ if __name__ == "__main__":
             age = int(input("Enter your Age : "))
             phone = int(input("Enter your Mobile Number : "))
             membership_type = str(input("Enter your Membership Type : "))
+            status = str(input("Enter your Status : "))
             gym_id += 1
             membership_data.append({ "name" : name,
                                     "age" : age,
                                     "phone" : phone,
                                     "membership_type" : membership_type,
-                                    "gym_id" : gym_id
+                                    "gym_id" : gym_id,
+                                    "status" : status
                                     })
         elif choice == "2":
             print("===== YOU HAVE SELECTED choice 2 VIEW ALL MEMBERS =====")
@@ -57,14 +59,114 @@ if __name__ == "__main__":
                 print(f"{key.upper():<20} : {result[key]}")
 
         elif choice == "4":
-            print("===== YOU HAVE SELECTED choice 4 UPDATE MEMBER =====")
+            while True: 
+                print("===== YOU HAVE SELECTED choice 4 UPDATE MEMBER =====")
+                print()
+                member_id = input("Enter Member ID : ")
+                def found_member(membership_data1, found1):
+                    for index in range(len(membership_data1)):
+                        for val in membership_data1[index].values():
+                            if found1 == str(val):
+                                return membership_data1[index],index
+                result,index = found_member(membership_data, member_id)
+                print()
+                print("Member Found!")
+                print("1. Update Name")
+                print("2. Update Age")
+                print("3. Update Phone")
+                print("4. Update Membership Type")
+                print("5. Update All Details")
+                print("6. Back")
+                option = int(input("Choose Option : "))
+                if option == 1:
+                    print("Current Name : ",result["name"])
+                    new_name = input("Enter New Name : ")
+                    result["name"] = new_name
+                    # membership_data.insert(index,result)
+                    # membership_data.pop(index + 1)
+                    break
+                elif option == 2:
+                    print("Current Age : ",result["age"])
+                    new_age = int(input("Enter New Age : "))
+                    result["age"] = new_age
+                    membership_data.insert(index,result)
+                    membership_data.pop(index + 1)
+                    break
+                elif option == 3:
+                    print("Current Phone : ",result["phone"])
+                    new_phone = int(input("Enter New Phone : "))
+                    result["phone"] = new_phone
+                    membership_data.insert(index,result)
+                    membership_data.pop(index + 1)
+                    break
+                elif option == 4:
+                    print("Current Membership_Type : ",result["membership_type"])
+                    new_membership_type = input("Enter New Membership_Type : ")
+                    result["membership_type"] = new_membership_type
+                    membership_data.insert(index,result)
+                    membership_data.pop(index + 1)
+                    break
+                elif option == 5:
+                    print("ALL Current Details: ",result.items())
+                    new_name = str(input(f"Enter your NewName : "))
+                    new_age = int(input(f"Enter your New Age : "))
+                    new_phone = int(input(f"Enter your New Mobile Number : "))
+                    new_membership_type = str(input(f"Enter your  New Membership Type : "))
+                    result["name"] = new_name
+                    result["age"] = new_age
+                    result["phone"] = new_phone
+                    result["membership_type"] = new_membership_type
+                    membership_data.insert(index,result)
+                    membership_data.pop(index + 1)
+                    break
+                elif option == 6:
+                    break
+                else:
+                    print("Please Choose Correct Option")
 
         elif choice == "5":
             print("===== YOU HAVE SELECTED choice 5 DELETE MEMBER =====")
-
+            member_id = int(input("Enter Member ID : "))
+            def found_member(membership_data1,found1):
+                for dic in membership_data1:
+                    if found1 == dic["gym_id"]:
+                        return dic
+                    else:
+                        return None
+            result = found_member(membership_data,member_id)
+            print()
+            while True:
+                if result == None:
+                    print("Member not Found!")
+                    break
+                else:
+                    print("Member Found!")
+                    print()
+                    print(result)
+                    break
+            for key,val in result.items():
+                    print(f"{key.upper():<20} : {val}")
+            print()
+            confirm = input("Are you sure you want to delete this member? (yes/no): ").strip().lower()
+            while True:
+                if confirm == "yes":
+                    membership_data.remove(result)
+                    print("Member Deleted Sucessfully")
+                    break
+                elif confirm == "no":
+                    print("Deletion Unsucessfully")
+                    break
+                else:
+                    confirm = input("Please Select only yes/no : ").strip().lower()
         elif choice == "6":
             print("===== YOU HAVE SELECTED choice 6 SHOW ACTIVE MEMBERS =====")
-
+            count = 0
+            for dic in membership_data:
+                if dic["status"] == "active":
+                    print(dic)
+                    count += 1
+            if count == 0:
+                print("No One is ACTIVE")
         elif choice == "7":
             print("===== YOU HAVE SELECTED choice 7 SHOW GYM STATISTICS =====")
 
