@@ -1,0 +1,50 @@
+[
+    {
+        "name": "Tarun",
+        "age": 24,
+        "phone": 8897930034,
+        "membership_type": "standard",
+        "gym_id": 1001,
+        "status": "active"
+    },
+    {
+        "name": "Sainath",
+        "age": 26,
+        "phone": 7995229132,
+        "membership_type": "standard",
+        "gym_id": 1002,
+        "status": "active"
+    },
+    {
+        "name": "Sanjay",
+        "age": 24,
+        "phone": 7895214630,
+        "membership_type": "basic",
+        "gym_id": 1003,
+        "status": "inactive"
+    },
+    {
+        "name": "Eshwar",
+        "age": 26,
+        "phone": 9874521630,
+        "membership_type": "premium",
+        "gym_id": 1004,
+        "status": "inactive"
+    },
+    {
+        "name": "Ravinder",
+        "age": 25,
+        "phone": 7415823691,
+        "membership_type": "basic",
+        "gym_id": 1005,
+        "status": "inactive"
+    },
+    {
+        "name": "Surender",
+        "age": 28,
+        "phone": 8521476309,
+        "membership_type": "elite",
+        "gym_id": 1006,
+        "status": "active"
+    }
+]
