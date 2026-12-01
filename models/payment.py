@@ -1,20 +1,34 @@
+from member import member
 class payment:
-    def __init__(self,payment_id,member_id,amount,payment_method,status):
+    def __init__(self,payment_id,member_object,amount,payment_method,status):
+        if not isinstance(member_object,member):
+            raise TypeError("member must be a Member object")
+        if amount != member_object.membership.price:
+            raise ValueError("Amount not matched")
         self.payment_id = payment_id
-        self.member_id = member_id
+        self.member = member_object
         self.amount = amount
         self.payment_method = payment_method
         self.status = status
 
     def display_info(self):
         print("========== PAYMENT DETAILS ==========")
-        print(f"Payment ID    : {self.payment_id}")
-        print(f"Member ID     : {self.member_id}")
-        print(f"Amount        : {self.amount}")
-        print(f"Payment Method: {self.payment_method}")
-        print(f"Status        : {self.status}")
+        print(f"Payment ID        : {self.payment_id}")
+        print(f"Member ID         : {self.member.member_id}")
+        print(f"Amount            : {self.amount}")
+        print(f"Payment Method    : {self.payment_method}")
+        print(f"Status            : {self.status}")
+        print(f"Membership Status : {self.process_payment()}")
         print("====================================")
 
+    def process_payment(self):
+        if self.status == "PAID":
+           self.member.membership.membership_status = "ACTIVE"
+           return "ACTIVE"
+        else :
+            self.member.membership.membership_status = "INACTIVE"
+            return "INACTIVE"
+    
     @property
     def payment_id(self):
         return self._payment_id

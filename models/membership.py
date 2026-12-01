@@ -1,14 +1,42 @@
+from datetime import date
+from dateutil.relativedelta import relativedelta
 class membership:
-    def __init__(self,membership_id,plan_name,duration,price):
+    def __init__(self,membership_id,member_id,plan_name,duration,price):
         self.membership_id = membership_id
+        self.member_id = member_id
         self.plan_name = plan_name
         self.duration = duration
         self.price = price
+        self.start_date = date.today()
+        self.end_date = self.start_date + relativedelta(months = duration)
+        self.membership_status = "ACTIVE"
     def display(self):
-        print(self.membership_id)
-        print(self.plan_name)
-        print(self.duration)
-        print(self.price)
+        self.check_expiry()
+        print("======== MEMBERSHIP DETAILS ========")
+        print(f"Membership ID    : {self.membership_id}")
+        print(f"Member ID        : {self.member_id}")
+        print(f"Plan             : {self.plan_name}")
+        print(f"Duration         : {self.duration} month")
+        print(f"Price            : ${self.price}")
+        print(f"Start Date       : {self.start_date}")
+        print(f"End Date         : {self.end_date}")
+        print(f"Membership Status: {self.membership_status}")
+        print("====================================")
+
+    def check_expiry(self):
+        if date.today() < self.end_date:
+            self.membership_status = "ACTIVE"
+        else:
+            self.membership_status = "EXPIRED"
+
+    def renewal(self):
+        self.check_expiry()
+        if self.membership_status == "ACTIVE":
+            self.end_date = self.end_date + relativedelta(months = self.duration)
+        elif self.membership_status == "EXPIRED":
+            self.end_date = date.today() + relativedelta(months = self.duration)
+            self.membership_status = "ACTIVE"
+            self.start_date = date.today()
 
     @property
     def membership_id(self):
@@ -21,7 +49,19 @@ class membership:
             raise ValueError("Must not be empty or whitespace")
         else:
             self._membership_id = _membership_id.strip()
-    
+
+    @property
+    def member_id(self):
+        return self._member_id
+    @member_id.setter
+    def member_id(self,_member_id):
+        if not isinstance(_member_id,str):
+            raise TypeError("type error ok")
+        elif _member_id.strip() == "":
+            raise ValueError("Must not be empty or whitespace")
+        else:
+            self._member_id = _member_id.strip()
+
     @property
     def plan_name(self):
         return self._plan_name
@@ -60,21 +100,25 @@ class membership:
             self._price = _price
 
     plans = {
-                "basic": {
+                "BASIC": {
                     "duration": 1,
                     "price": 1000
                 },
-                "standard": {
+                "STANDARD": {
                     "duration": 3,
                     "price": 2700
                 },
-                "premium": {
+                "PREMIUM": {
                     "duration": 6,
                     "price": 4800
                 }
             }
     @classmethod
-    def create_plan(cls,membership_id,plan):
-        plan_details = cls.plans[plan]
-        if plan in cls.plans:
-            return cls(membership_id, plan, plan_details["duration"], plan_details["price"])
+    def create_plan(cls,membership_id,member_id,plan):
+        if not isinstance(plan,str):
+            raise TypeError("plan should be in str format")
+        elif plan.upper().strip() not in cls.plans:
+            raise ValueError("This Plan not Exists")
+        else:
+            plan_details = cls.plans[plan.upper()]
+            return cls(membership_id, member_id, plan.upper(), plan_details["duration"], plan_details["price"])

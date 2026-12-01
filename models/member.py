@@ -1,22 +1,25 @@
+from membership import membership
 class member:
     member_id = 0
-    def __init__(self, name, age, phone, membership, is_active = True):
+    def __init__(self, name, age, phone, membership_object, is_active = True):
+            if not isinstance(membership_object,membership):
+                raise TypeError("membership must be a Membership object")
             self.validate_phone(phone)
             self.member_id = self.generate_member_id()
             self.name = name
             self.age = age
             self.phone = phone
-            self.membership = membership
+            self.membership = membership_object
             self.is_active = is_active
             print("Member Registered")
     def display_info(self):
         print("========== MEMBER DETAILS ==========")
-        print(f"{self.member_id = }")
-        print(f"{self._name = }")
-        print(f"{self._age = }")
-        print(f"{self.phone = }")
-        print(f"{self.membership = }")
-        print(f"{self.is_active = }")
+        print(f"Member ID        : {self.member_id}")
+        print(f"Name             : {self.name}")
+        print(f"Age              : {self.age}")
+        print(f"Phone            : {self.phone}")
+        print(f"Status           : {self.is_active}")
+        self.membership.display()
         print("====================================")
     def activate(self):
         self.is_active = True
