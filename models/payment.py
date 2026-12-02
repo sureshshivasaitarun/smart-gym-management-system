@@ -1,4 +1,4 @@
-from member import member
+from .member import member
 class payment:
     def __init__(self,payment_id,member_object,amount,payment_method,status):
         if not isinstance(member_object,member):

@@ -1,8 +1,8 @@
-from membership import membership
+from .membership import membership
 class member:
     member_id = 0
     def __init__(self, name, age, phone, membership_object, is_active = True):
-            if not isinstance(membership_object,membership):
+            if membership_object is not None and not isinstance(membership_object,membership):
                 raise TypeError("membership must be a Membership object")
             self.validate_phone(phone)
             self.member_id = self.generate_member_id()
