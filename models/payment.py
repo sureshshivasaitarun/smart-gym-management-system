@@ -3,11 +3,11 @@ class payment:
     def __init__(self,payment_id,member_object,amount,payment_method,status):
         if not isinstance(member_object,member):
             raise TypeError("member must be a Member object")
-        if amount != member_object.membership.price:
+        self.amount = amount
+        if self.amount != member_object.membership.price:
             raise ValueError("Amount not matched")
         self.payment_id = payment_id
         self.member = member_object
-        self.amount = amount
         self.payment_method = payment_method
         self.status = status
 
@@ -65,6 +65,8 @@ class payment:
             raise TypeError("Payment method should be string")
         elif _payment_method.strip() == "":
             raise ValueError("payment method is containing empty string")
+        elif _payment_method.strip() not in ["UPI","CASH","CARD"]:
+            raise ValueError("Enter correct Payment Method")
         else:
             self._payment_method = _payment_method.strip()
 
