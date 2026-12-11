@@ -107,3 +107,12 @@ class payment:
             self.status = "REFUNDED"
         else:
             raise ValueError("can't refund amount")
+
+    def to_dict(self):
+        return {
+           "payment_id" : self.payment_id,
+           "member_id" : self.member.member_id,
+           "amount" : self.amount,
+           "payment_method" : self.payment_method,
+           "status" : self.status,
+        }

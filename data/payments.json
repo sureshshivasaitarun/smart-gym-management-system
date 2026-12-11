@@ -1,0 +1,22 @@
+[
+    {
+        "payment_id": "P001",
+        "member_id": "GYM001",
+        "amount": 1000,
+        "payment_method": "CASH",
+        "status": "PAID"
+    },
+    {
+        "payment_id": "P002",
+        "member_id": "GYM001",
+        "amount": 1000,
+        "payment_method": "CASH",
+        "status": "FAILED"
+    },
+    {
+        "payment_id": "P003",
+        "member_id": "GYM001",
+        "amount": 2000,
+        "payment_method": "UPI",
+        "status": "PAID"}
+]

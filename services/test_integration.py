@@ -1,7 +1,7 @@
 from services.member_service import member_service
 from services.membership_service import membership_service
 from services.payment_service import payment_service
-
+from storage.payment_storage import payment_storage
 # Initialize services
 member_service_obj = member_service()
 payment_service_obj = payment_service()
@@ -21,10 +21,11 @@ member_obj2.membership = None
 print("\n--- Payment Processing ---")
 
 try:
-    payment_obj = payment_service_obj.process_payment("P001", member_obj, 1000, "CASH")
+    payment_obj = payment_service_obj.process_payment("P002", member_obj, 1000, "CASH")
     print("Payment ID:", payment_obj.payment_id)
     print("Payment status:", payment_obj.status)
     print("Membership status:", member_obj.membership.membership_status)
+    print(payment_obj.to_dict())
 
 except (ValueError, TypeError) as e:
     print("Payment Failed:", e)
@@ -47,6 +48,9 @@ try:
 
 except (ValueError, TypeError) as e:
     print("Renewal Failed:", e)
+
+# storage = payment_storage()
+# storage.save_payment(payment_obj)
 
 # from services.member_service import member_service
 # from services.membership_service import membership_service
